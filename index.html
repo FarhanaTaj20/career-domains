@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Pathways for Freshers</title>
+  <style>
+    :root {
+      --bg: #f4f6f9; --card: #ffffff; --text: #1e2a3a; --muted: #5f6b7a;
+      --primary: #1f3a5f; --accent: #2e6da4; --border: #dde3ea;
+    }
+    body.dark {
+      --bg: #111827; --card: #1b2433; --text: #e5e9f0; --muted: #9aa5b5;
+      --primary: #8fb3de; --accent: #5b8fc7; --border: #2d3a4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.3s, color 0.3s; }
+
+    header { background: var(--primary); color: #ffffff; padding: 28px 40px; position: relative; }
+    header h1 { font-size: 1.8rem; font-weight: 600; }
+    header p { font-size: 1rem; opacity: 0.9; margin-top: 4px; }
+    .toggle {
+      position: absolute; top: 24px; right: 40px; background: transparent;
+      border: 1px solid rgba(255,255,255,0.6); color: #ffffff; padding: 7px 14px;
+      border-radius: 4px; cursor: pointer; font-size: 0.85rem;
+    }
+    .toggle:hover { background: rgba(255,255,255,0.12); }
+
+    .container { max-width: 1050px; margin: 0 auto; padding: 32px 24px 60px; }
+
+    .tabs { display: flex; gap: 0; margin-bottom: 28px; border-bottom: 2px solid var(--border); }
+    .tab {
+      padding: 12px 26px; border: none; background: transparent; color: var(--muted);
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent;
+      margin-bottom: -2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .tab:hover { color: var(--primary); }
+    .tab.active { color: var(--primary); border-bottom-color: var(--accent); }
+
+    .intro { color: var(--muted); margin-bottom: 22px; font-size: 0.95rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .domain-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 22px;
+      cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .domain-card:hover { border-color: var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.07); }
+    .domain-card.selected { border-color: var(--accent); border-left: 4px solid var(--accent); }
+    .domain-card h2 { font-size: 1.05rem; color: var(--primary); font-weight: 600; }
+    .domain-card p { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+
+    .detail { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 32px; margin-top: 30px; }
+    .detail h2 { color: var(--primary); font-size: 1.5rem; font-weight: 600; }
+    .detail .desc { color: var(--muted); margin-top: 4px; }
+    .detail h3 {
+      margin: 28px 0 12px; font-size: 1rem; font-weight: 600; color: var(--text);
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 4px; font-size: 0.88rem;
+    }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .project { border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+    .project strong { display: block; color: var(--primary); margin-bottom: 4px; font-size: 0.95rem; }
+    .project span { font-size: 0.88rem; color: var(--muted); }
+
+    .salary-row { margin-bottom: 16px; }
+    .salary-label { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 6px; }
+    .bar-bg { background: var(--border); border-radius: 3px; height: 10px; overflow: hidden; }
+    .bar { height: 100%; border-radius: 3px; background: var(--accent); width: 0; transition: width 0.8s ease; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+    .placeholder { text-align: center; color: var(--muted); margin-top: 40px; font-size: 0.98rem; }
+
+    .site-footer { background: var(--primary); color: #ffffff; padding: 36px 24px; text-align: center; }
+    .thank-you h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 6px; }
+    .thank-you p { opacity: 0.9; max-width: 620px; margin: 0 auto; font-size: 0.95rem; }
+    .credit { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.25); }
+    .credit p { margin: 4px 0; font-size: 0.95rem; }
+    .credit .small { font-size: 0.82rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="toggle" id="themeBtn">Dark mode</button>
+  <h1>Career Pathways for Freshers</h1>
+  <p>Explore skills, projects, and salary expectations across IT and non-IT fields</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" data-type="it">IT Domains</button>
+    <button class="tab" data-type="nonit">Non-IT Domains</button>
+  </div>
+
+  <p class="intro">Select a domain to view the skills to learn, recommended projects, and typical salary ranges by experience level.</p>
+
+  <div class="grid" id="domainGrid"></div>
+  <div id="detail"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="thank-you">
+    <h2>Thank you for visiting</h2>
+    <p>We hope this guide helps you choose the right career path and start your professional journey with confidence.</p>
+  </div>
+  <div class="credit">
+    <p>Website designed and developed by <strong>Farhana Taj</strong></p>
+    <p class="small">Salary figures are approximate estimates in INR (LPA = lakhs per annum). Please verify current figures on Naukri or AmbitionBox.</p>
+    <p class="small">&copy; 2026 Farhana Taj. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const domains = [
+    {
+      type: "it", name: "Software Development",
+      desc: "Design, build, and maintain software applications.",
+      skills: ["Java or Python", "Data structures and algorithms", "Object-oriented programming", "SQL", "Git and GitHub"],
+      projects: [
+        ["Library Management System", "CRUD application with a database and user login."],
+        ["Expense Tracker", "Record, edit, and visualize personal expenses."],
+        ["Chat Application", "Real-time messaging using sockets."]
+      ],
+      salary: { fresher: [3, 6], experienced: [8, 18], advanced: [25, 50] }
+    },
+    {
+      type: "it", name: "Web Development",
+      desc: "Create responsive websites and web applications.",
+      skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB or MySQL"],
+      projects: [
+        ["Portfolio Website", "A responsive personal site showcasing your work."],
+        ["E-commerce Store", "Product listings, shopping cart, and checkout flow."],
+        ["Job Board Platform", "User authentication, job postings, and applications."]
+      ],
+      salary: { fresher: [2.5, 5], experienced: [6, 12], advanced: [15, 30] }
+    },
+    {
+      type: "it", name: "Data Analytics",
+      desc: "Analyze data and present insights through dashboards and reports.",
+      skills: ["Advanced Excel", "SQL", "Python (Pandas)", "Power BI", "Statistics"],
+      projects: [
+        ["Sales Dashboard", "Interactive Power BI report tracking sales trends."],
+        ["Customer Segmentation", "Group customers by behavior using Python and Excel."],
+        ["Public Data Analysis", "Clean a public dataset and report key patterns."]
+      ],
+      salary: { fresher: [3, 6], experienced: [7, 14], advanced: [18, 35] }
+    },
+    {
+      type: "it", name: "AI and Machine Learning",
+      desc: "Build models that learn patterns from data.",
+      skills: ["Python", "Mathematics fundamentals", "Scikit-learn", "TensorFlow or PyTorch", "Data preprocessing"],
+      projects: [
+        ["House Price Predictor", "Regression model trained on real housing data."],
+        ["Spam Email Classifier", "Text classification using natural language processing."],
+        ["Image Classifier", "Object recognition using a convolutional neural network."]
+      ],
+      salary: { fresher: [4, 8], experienced: [10, 20], advanced: [25, 50] }
+    },
+    {
+      type: "it", name: "Cybersecurity",
+      desc: "Protect systems, networks, and data from threats.",
+      skills: ["Networking", "Linux", "Ethical hacking tools", "Security fundamentals", "Python scripting"],
+      projects: [
+        ["Home Lab Setup", "Practice attack and defense techniques in a virtual lab."],
+        ["Phishing Awareness Report", "Analyze fraudulent emails and document warning signs."],
+        ["Vulnerability Assessment", "Scan a test environment and write a findings report."]
+      ],
+      salary: { fresher: [3, 5], experienced: [7, 14], advanced: [18, 35] }
+    },
+    {
+      type: "it", name: "Cloud and DevOps",
+      desc: "Deploy, manage, and automate software at scale.",
+      skills: ["Linux", "AWS or Azure", "Docker", "Kubernetes fundamentals", "CI/CD pipelines"],
+      projects: [
+        ["Containerized Web Application", "Package and run an application using Docker."],
+        ["CI/CD Pipeline", "Automate build and deployment with GitHub Actions."],
+        ["Cloud Hosting Setup", "Host a website on AWS with basic monitoring."]
+      ],
+      salary: { fresher: [4, 7], experienced: [9, 16], advanced: [20, 40] }
+    },
+    {
+      type: "it", name: "Software Testing (QA)",
+      desc: "Ensure software quality through structured testing.",
+      skills: ["Manual testing", "Test case design", "Selenium", "SQL basics", "Jira"],
+      projects: [
+        ["Login Page Test Plan", "Write test cases and detailed bug reports."],
+        ["Automation Suite", "Automate a shopping workflow using Selenium."],
+        ["API Testing", "Validate REST APIs using Postman."]
+      ],
+      salary: { fresher: [2.5, 4.5], experienced: [5, 10], advanced: [12, 22] }
+    },
+    {
+      type: "nonit", name: "Digital Marketing",
+      desc: "Grow brands through social media, search, and content.",
+      skills: ["SEO", "Social media marketing", "Google and Meta Ads", "Content writing", "Google Analytics"],
+      projects: [
+        ["Social Media Plan", "A 30-day content calendar for a local business."],
+        ["SEO Audit", "Review and improve a website's search visibility."],
+        ["Ad Campaign", "Run a small test campaign and report results."]
+      ],
+      salary: { fresher: [2, 4], experienced: [4, 8], advanced: [10, 20] }
+    },
+    {
+      type: "nonit", name: "Finance and Accounting",
+      desc: "Manage financial records, reporting, and compliance.",
+      skills: ["Tally or Zoho Books", "Advanced Excel", "GST fundamentals", "Accounting principles", "Financial statements"],
+      projects: [
+        ["Accounting Ledger", "Record transactions and prepare a trial balance."],
+        ["Monthly Budget Model", "Excel model tracking income and expenses."],
+        ["GST Return Practice", "Prepare a sample GST return."]
+      ],
+      salary: { fresher: [2.5, 4], experienced: [5, 9], advanced: [12, 25] }
+    },
+    {
+      type: "nonit", name: "Human Resources",
+      desc: "Recruit, develop, and support employees.",
+      skills: ["Recruitment", "Interviewing", "Naukri and LinkedIn Recruiter", "Labor law basics", "Communication"],
+      projects: [
+        ["Recruitment Plan", "Plan a hiring drive for a sample company."],
+        ["Onboarding Program", "Design a structured process for new hires."],
+        ["Policy Draft", "Write a leave or attendance policy."]
+      ],
+      salary: { fresher: [2.5, 4], experienced: [5, 9], advanced: [12, 20] }
+    },
+    {
+      type: "nonit", name: "Sales and Business Development",
+      desc: "Identify opportunities, build client relationships, and grow revenue.",
+      skills: ["Communication", "CRM tools", "Negotiation", "Lead generation", "Presentation skills"],
+      projects: [
+        ["Sales Pitch Deck", "A professional pitch for a sample product."],
+        ["Lead Generation List", "Build and score a list of 100 prospective clients."],
+        ["Outreach Campaign", "Write and track 50 outreach emails."]
+      ],
+      salary: { fresher: [2, 4], experienced: [4, 8], advanced: [10, 25] }
+    },
+    {
+      type: "nonit", name: "Graphic and UI Design",
+      desc: "Create visual identities, layouts, and digital interfaces.",
+      skills: ["Canva", "Figma", "Adobe Photoshop", "Adobe Illustrator", "Typography and color theory"],
+      projects: [
+        ["Brand Identity Kit", "Logo, color palette, and typography for a sample brand."],
+        ["Mobile App Screens", "Design five screens in Figma."],
+        ["Event Poster Series", "Create three posters for a single event."]
+      ],
+      salary: { fresher: [2, 3.5], experienced: [4, 7], advanced: [9, 18] }
+    },
+    {
+      type: "nonit", name: "Teaching and Education",
+      desc: "Educate students in schools, colleges, or online.",
+      skills: ["Subject expertise", "Lesson planning", "Classroom management", "Online teaching tools"],
+      projects: [
+        ["Lesson Plan Series", "Five structured lesson plans for one subject."],
+        ["Online Course Video", "A ten-minute instructional video on one topic."],
+        ["Student Assessment", "Create a quiz and analyze the results."]
+      ],
+      salary: { fresher: [2.5, 4], experienced: [4, 7], advanced: [8, 12] }
+    }
+  ];
+
+  let currentType = "it";
+  const MAX_LPA = 50;
+
+  function avg(range) { return (range[0] + range[1]) / 2; }
+  function fmt(range) { return `₹${range[0]} – ${range[1]} LPA`; }
+
+  function renderGrid() {
+    const grid = document.getElementById("domainGrid");
+    grid.innerHTML = "";
+    domains.filter(d => d.type === currentType).forEach(d => {
+      const card = document.createElement("div");
+      card.className = "domain-card";
+      card.innerHTML = `<h2>${d.name}</h2><p>${d.desc}</p>`;
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".domain-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        showDetail(d);
+      });
+      grid.appendChild(card);
+    });
+    document.getElementById("detail").innerHTML = `<p class="placeholder">Select a domain above to view details.</p>`;
+  }
+
+  function salaryRow(label, range) {
+    const pct = Math.min((avg(range) / MAX_LPA) * 100, 100);
+    return `
+      <div class="salary-row">
+        <div class="salary-label"><span>${label}</span><strong>${fmt(range)}</strong></div>
+        <div class="bar-bg"><div class="bar" data-width="${pct}"></div></div>
+      </div>`;
+  }
+
+  function showDetail(d) {
+    const skills = d.skills.map(s => `<span class="skill">${s}</span>`).join("");
+    const projects = d.projects.map(p => `<div class="project"><strong>${p[0]}</strong><span>${p[1]}</span></div>`).join("");
+    const detail = document.getElementById("detail");
+    detail.innerHTML = `
+      <div class="detail">
+        <h2>${d.name}</h2>
+        <p class="desc">${d.desc}</p>
+        <h3>Skills to learn</h3>
+        <div class="skills">${skills}</div>
+        <h3>Recommended projects</h3>
+        <div class="projects">${projects}</div>
+        <h3>Salary expectations (per year, India)</h3>
+        ${salaryRow("Fresher (0–1 years)", d.salary.fresher)}
+        ${salaryRow("Experienced (3–6 years)", d.salary.experienced)}
+        ${salaryRow("Advanced (8+ years / lead)", d.salary.advanced)}
+        <p class="note">Estimates only. Bars compare the average of each range against ₹50 LPA.</p>
+      </div>`;
+    requestAnimationFrame(() => {
+      detail.querySelectorAll(".bar").forEach(b => b.style.width = b.dataset.width + "%");
+    });
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentType = btn.dataset.type;
+      renderGrid();
+    });
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+    this.textContent = document.body.classList.contains("dark") ? "Light mode" : "Dark mode";
+  });
+
+  renderGrid();
+</script>
+
+</body>
+</html>
